@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Queue | SmartQueue</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #243047;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px #14213d12;
+        }
+
+        .logo {
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2864e8;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #42516a;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 38px 20px;
+            background: linear-gradient(135deg, #eaf3ff, #f9fbff);
+        }
+
+        .hero-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 14px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: #2864e8;
+            color: white;
+            font-size: 27px;
+        }
+
+        .hero h1 {
+            color: #173e8f;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto 50px;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 17px;
+            border: 1px solid #e4eaf3;
+            box-shadow: 0 8px 25px #1831530b;
+        }
+
+        h2 {
+            color: #173e8f;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .sub {
+            color: #778398;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 23px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34445e;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce4f0;
+            border-radius: 9px;
+            background: white;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #b8ceff;
+            border-color: #2864e8;
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            border: 0;
+            border-radius: 9px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .check {
+            background: #2864e8;
+            color: white;
+        }
+
+        .register {
+            background: #13834a;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: .92;
+        }
+
+        .result-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: #2864e8;
+            background: #eaf1ff;
+            font-size: 22px;
+        }
+
+        .token {
+            text-align: center;
+            padding: 18px;
+            border-radius: 12px;
+            background: #edf4ff;
+            border: 1px dashed #9bb9f5;
+            margin-bottom: 16px;
+        }
+
+        .token small {
+            color: #526783;
+            font-weight: bold;
+        }
+
+        .token h3 {
+            color: #2056c7;
+            font-size: 32px;
+            margin: 8px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        .row span:first-child {
+            color: #69778c;
+        }
+
+        .row strong {
+            text-align: right;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .heavy {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .notice {
+            margin-top: 17px;
+            padding: 12px;
+            background: #f7f9fc;
+            color: #66758b;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 16px;
+            background: #e8f7ed;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: white;
+            background: #173e8f;
+            font-size: 13px;
+        }
+
+        @media(max-width: 760px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .two {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="logo" href="{{ url_for('home') }}"><i class="fa-solid fa-clock"></i> SmartQueue</a>
+        <a class="back" href="{{ url_for('home') }}"><i class="fa-solid fa-arrow-left"></i> Home</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-icon"><i class="fa-solid fa-utensils"></i></div>
+        <h1>Restaurant Queue Prediction</h1>
+        <p>Select a restaurant, check the expected rush and register your token.</p>
+    </section>
+
+
+    <main class="container">
+        <section class="card">
+            <h2><i class="fa-solid fa-calendar-check"></i> Customer Details</h2>
+            <p class="sub">Enter your visit information before checking the queue.</p>
+
+            {% if message %}
+            <div class="message">{{ message }}</div>
+            {% endif %}
+            {% if error %}
+            <div class="message error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('check_restaurant_queue') }}">
+                <div class="field">
+                    <label for="restaurant">Restaurant Name</label>
+                    <select id="restaurant" name="restaurant" required>
+                        <option value="">Select restaurant</option>
+                        {% for name in restaurants %}
+                        <option value="{{ name }}" {% if form_data and form_data.restaurant==name %}selected{% endif %}>
+                            {{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="customer_name">Customer Name</label>
+                    <input id="customer_name" name="customer_name" required
+                        value="{{ form_data.customer_name if form_data else '' }}" placeholder="Enter your name">
+                </div>
+
+                <div class="two">
+                    <div class="field">
+                        <label for="guests">Number of Guests</label>
+                        <select id="guests" name="guests" required>
+                            {% for n in range(1, 9) %}
+                            <option value="{{ n }}" {% if form_data and form_data.guests|int==n %}selected{% elif not
+                                form_data and n==2 %}selected{% endif %}>{{ n }} guest{% if n > 1 %}s{% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="arrival_time">Arrival Time</label>
+                        <input type="time" id="arrival_time" name="arrival_time" required
+                            value="{{ form_data.arrival_time if form_data else '' }}">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="food_name">Select Food</label>
+                    <select id="food_name" name="food_name" required
+                        data-previous-food="{{ form_data.food_name if form_data else '' }}">
+                        <option value="">Select a restaurant first</option>
+                    </select>
+                </div>
+                <button class="btn check" type="submit">
+                    <i class="fa-solid fa-chart-line"></i> Check Queue
+                </button>
+            </form>
+
+            {% if prediction %}
+            <form method="POST" action="{{ url_for('register_restaurant_token') }}">
+                <input type="hidden" name="restaurant" value="{{ form_data.restaurant }}">
+                <input type="hidden" name="customer_name" value="{{ form_data.customer_name }}">
+                <input type="hidden" name="guests" value="{{ form_data.guests }}">
+                <input type="hidden" name="arrival_time" value="{{ form_data.arrival_time }}">
+                <input type="hidden" name="food_name" value="{{ form_data.food_name }}">
+                <button class="btn register" type="submit">
+                    <i class="fa-solid fa-ticket"></i> Register for Token
+                </button>
+            </form>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <div class="result-header">
+                <div class="result-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                    <h2>Queue Status</h2>
+                    <p class="sub" style="margin:4px 0 0">Queue estimate for your selected visit</p>
+                </div>
+            </div>
+
+            {% if registered %}
+            <div class="token">
+                <small>YOUR REGISTERED TOKEN</small>
+                <h3>{{ registered.token }}</h3>
+                <small>{{ registered.restaurant }}</small>
+            </div>
+            <div class="row"><span>Customer</span><strong>{{ registered.customer_name }}</strong></div>
+            <div class="row"><span>Food / Order</span><strong>{{ registered.food_name }}</strong></div>
+            <div class="row"><span>Guests</span><strong>{{ registered.guests }}</strong></div>
+            <div class="row"><span>Assigned table</span><strong>{% if registered.table_number %}Table {{
+                    registered.table_number }}{% else %}Pending assignment{% endif %}</strong>
+            </div>
+            <div class="row"><span>Arrival time</span><strong>{{ registered.arrival_time }}</strong></div>
+            <div class="row"><span>Rush level</span><strong>{{ registered.rush }}</strong></div>
+            <div class="row"><span>Estimated wait</span><strong>{{ registered.wait_minutes }} minutes</strong></div>
+            <div class="row"><span>Estimated table time</span><strong>{{ registered.free_time }}</strong></div>
+            <div class="notice">Your token has been saved. Table availability and waiting time are estimates based on
+                queue records.</div>
+
+            {% elif prediction %}
+            <div class="token">
+                <small>QUEUE PREDICTION</small>
+                <h3>{{ prediction.rush }}</h3>
+                <small>{{ prediction.restaurant }}</small>
+            </div>
+            <div class="row"><span>Customer</span><strong>{{ form_data.customer_name }}</strong></div>
+            <div class="row"><span>Food / Order</span><strong>{{ form_data.food_name }}</strong></div>
+            <div class="row"><span>Guests</span><strong>{{ form_data.guests }}</strong></div>
+            <div class="row"><span>Seat status</span><strong>{{ prediction.seat_status }}</strong></div>
+            <div class="row"><span>Available table (preview)</span><strong>{% if prediction.table_number %}Table {{
+                    prediction.table_number }}{% else %}Pending assignment{% endif %}</strong></div>
+            <div class="row"><span>Arrival time</span><strong>{{ form_data.arrival_time }}</strong></div>
+            <div class="row"><span>People ahead</span><strong>{{ prediction.people_ahead }}</strong></div>
+            <div class="row"><span>Estimated waiting</span><strong>{{ prediction.wait_minutes }} minutes</strong></div>
+            <div class="row"><span>Estimated table time</span><strong>{{ prediction.free_time }}</strong></div>
+            <div class="notice">This is only a preview; a table is reserved when you register your token. If all
+                suitable tables are occupied, assignment remains pending.
+            </div>
+            {% else %}
+            <div style="text-align:center;padding:40px 10px;color:#778398;line-height:1.8">
+                <i class="fa-solid fa-chair" style="font-size:46px;color:#c7d6f4;display:block;margin-bottom:16px"></i>
+                <strong>Your queue prediction will appear here</strong>
+                <p>Fill in your visit details and click Check Queue.</p>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="footer">© 2026 SmartQueue Prediction | Restaurant Queue Management</footer>
+
+    <script>
+        const restaurantMenus = {
+            "Adyar Ananda Bhavan (A2B)": [
+                "Idli",
+                "Masala Dosa",
+                "Ghee Pongal",
+                "Poori",
+                "South Indian Meals",
+                "Filter Coffee"
+            ],
+
+            "Empire Restaurant": [
+                "Chicken Biryani",
+                "Chicken Kabab",
+                "Grilled Chicken",
+                "Shawarma",
+                "Fried Rice",
+                "Fresh Lime Soda"
+            ],
+
+            "Vidyarthi Bhavan": [
+                "Masala Dosa",
+                "Kesari Bath",
+                "Idli",
+                "Vada",
+                "Coffee"
+            ],
+
+            "Truffles": [
+                "Classic Burger",
+                "Cheese Burger",
+                "Pasta",
+                "Pizza",
+                "French Fries",
+                "Chocolate Brownie"
+            ],
+
+            "Meghana Foods": [
+                "Meghana Special Biryani",
+                "Chicken Biryani",
+                "Paneer Biryani",
+                "Chicken 65",
+                "Andhra Meals"
+            ],
+
+            "Nagarjuna": [
+                "Andhra Meals",
+                "Chicken Biryani",
+                "Mutton Biryani",
+                "Chicken Fry",
+                "Veg Meals"
+            ],
+
+            "MTR": [
+                "Masala Dosa",
+                "Rava Idli",
+                "Bisibele Bath",
+                "Puri Saagu",
+                "Rava Dosa",
+                "Filter Coffee"
+            ]
+        };
+
+        const restaurantSelect = document.getElementById("restaurant");
+        const foodSelect = document.getElementById("food_name");
+
+        function updateFoodMenu() {
+            const selectedRestaurant = restaurantSelect.value;
+            const foods = restaurantMenus[selectedRestaurant] || [];
+
+            foodSelect.innerHTML = "";
+
+            const defaultOption = document.createElement("option");
+            defaultOption.value = "";
+            defaultOption.textContent = foods.length
+                ? "Choose your food"
+                : "Select a restaurant first";
+
+            foodSelect.appendChild(defaultOption);
+
+            foods.forEach(food => {
+                const option = document.createElement("option");
+                option.value = food;
+                option.textContent = food;
+                foodSelect.appendChild(option);
+            });
+        }
+
+        restaurantSelect.addEventListener("change", updateFoodMenu);
+
+        // Restore the menu when Flask reloads the page after queue checking.
+        updateFoodMenu();
+
+        const previousFood = foodSelect.dataset.previousFood || "";
+
+        if (previousFood) {
+            foodSelect.value = previousFood;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Queue Prediction | SmartQueue</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #ecfeff);
+            color: #1e293b;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-left: 22px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .schedule-box {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .schedule-box h3 {
+            margin-top: 0;
+            color: #1d4ed8;
+        }
+
+        .schedule-row {
+            margin: 10px 0;
+        }
+
+        .schedule-row strong {
+            color: #334155;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+
+            nav {
+                padding: 16px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SmartQueue</div>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#sectors">Sectors</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Hospital Queue Prediction</h1>
+        <p class="subtitle">
+            Select your hospital, sector and doctor to continue.
+        </p>
+
+        <form action="{{ url_for('generate_hospital_token') }}" method="POST">
+
+            <label for="patient_name">Patient Name</label>
+            <input type="text" id="patient_name" name="patient_name" placeholder="Enter patient name" required>
+
+            <label for="hospital_name">Select Hospital</label>
+            <select id="hospital_name" name="hospital_name" required>
+                <option value="">Choose Hospital</option>
+                <option value="City Care Hospital">City Care Hospital</option>
+                <option value="Bangalore General Hospital">Bangalore General Hospital</option>
+                <option value="Apollo Hospital">Apollo Hospital</option>
+                <option value="Manipal Hospital">Manipal Hospital</option>
+                <option value="Fortis Hospital">Fortis Hospital</option>
+            </select>
+
+            <label for="department">Select Sector</label>
+            <select id="department" name="department" required>
+                <option value="">Choose Sector</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="ENT">ENT</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Pharmacy">Pharmacy</option>
+            </select>
+
+            <label for="doctor_name">Select Doctor</label>
+            <select id="doctor_name" name="doctor_name" required>
+                <option value="">Choose Doctor</option>
+            </select>
+
+            <div class="schedule-box" id="scheduleBox">
+                <h3>Doctor Availability</h3>
+
+                <div class="schedule-row">
+                    <strong>Doctor:</strong>
+                    <span id="doctorDisplay"></span>
+                </div>
+
+                <div class="schedule-row">
+                    <strong>Days:</strong>
+                    <span id="doctorDays"></span>
+                </div>
+
+                <div class="schedule-row">
+                    <strong>Timings:</strong>
+                    <span id="doctorTimings"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Generate Token
+            </button>
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <footer>
+        <p>© 2026 SmartQueue Prediction | Smart Queue Management System</p>
+    </footer>
+
+    <script>
+        const hospitalDoctors = {
+            "City Care Hospital": {
+                "General Medicine": [
+                    "Dr. Rajesh Kumar", "Dr. Meena Rao", "Dr. Arun Das"
+                ],
+                "Cardiology": [
+                    "Dr. Vivek Menon", "Dr. Shalini Kapoor", "Dr. Rohan Gupta"
+                ],
+                "Orthopedics": [
+                    "Dr. Ajay Singh", "Dr. Kavya Nair", "Dr. Manish Rao"
+                ],
+                "Pediatrics": [
+                    "Dr. Priya Sharma", "Dr. Neha Joshi", "Dr. Anil Bhat"
+                ],
+                "Dermatology": [
+                    "Dr. Sneha Rao", "Dr. Pooja Mehta", "Dr. Ritu Jain"
+                ],
+                "ENT": [
+                    "Dr. Arjun Rao", "Dr. Swati Kumar", "Dr. Deepak Shah"
+                ],
+                "Laboratory": [
+                    "Dr. Nikhil Verma", "Dr. Asha Reddy"
+                ],
+                "Pharmacy": [
+                    "Dr. Rohit Kumar", "Dr. Divya Menon"
+                ]
+            },
+
+            "Bangalore General Hospital": {
+                "General Medicine": [
+                    "Dr. Suresh Kumar", "Dr. Anitha Reddy", "Dr. Mahesh Rao"
+                ],
+                "Cardiology": [
+                    "Dr. Vikram Shetty", "Dr. Lakshmi Nair", "Dr. Harish Gupta"
+                ],
+                "Orthopedics": [
+                    "Dr. Prakash Gowda", "Dr. Nandini Rao", "Dr. Sunil Kumar"
+                ],
+                "Pediatrics": [
+                    "Dr. Asha Shetty", "Dr. Ramesh Bhat", "Dr. Kavitha Rao"
+                ],
+                "Dermatology": [
+                    "Dr. Monica Shah", "Dr. Pavan Kumar", "Dr. Deepa Nair"
+                ],
+                "ENT": [
+                    "Dr. Ganesh Rao", "Dr. Swathi Shetty", "Dr. Vinay Kumar"
+                ],
+                "Laboratory": [
+                    "Dr. Manju Rao", "Dr. Santhosh Kumar"
+                ],
+                "Pharmacy": [
+                    "Dr. Rekha Shetty", "Dr. Naveen Rao"
+                ]
+            },
+
+            "Apollo Hospital": {
+                "General Medicine": [
+                    "Dr. Rahul Mehta", "Dr. Amit Sharma", "Dr. Nisha Kapoor"
+                ],
+                "Cardiology": [
+                    "Dr. Sameer Malhotra", "Dr. Riya Mehta", "Dr. Karan Shah"
+                ],
+                "Orthopedics": [
+                    "Dr. Aditya Verma", "Dr. Rohit Mehta", "Dr. Tanya Kapoor"
+                ],
+                "Pediatrics": [
+                    "Dr. Anjali Sharma", "Dr. Rakesh Mehta", "Dr. Isha Kapoor"
+                ],
+                "Dermatology": [
+                    "Dr. Simran Kaur", "Dr. Akash Verma", "Dr. Priti Shah"
+                ],
+                "ENT": [
+                    "Dr. Varun Mehta", "Dr. Shreya Kapoor", "Dr. Mohan Sharma"
+                ],
+                "Laboratory": [
+                    "Dr. Neel Shah", "Dr. Kavita Mehta"
+                ],
+                "Pharmacy": [
+                    "Dr. Rahul Verma", "Dr. Priya Mehta"
+                ]
+            },
+
+            "Manipal Hospital": {
+                "General Medicine": [
+                    "Dr. Karthik Rao", "Dr. Neha Prasad", "Dr. Sanjay Kumar"
+                ],
+                "Cardiology": [
+                    "Dr. Srinivas Rao", "Dr. Deepa Prasad", "Dr. Abhishek Kumar"
+                ],
+                "Orthopedics": [
+                    "Dr. Naveen Rao", "Dr. Pooja Prasad", "Dr. Sandeep Kumar"
+                ],
+                "Pediatrics": [
+                    "Dr. Megha Rao", "Dr. Rohit Prasad", "Dr. Ananya Kumar"
+                ],
+                "Dermatology": [
+                    "Dr. Shreya Rao", "Dr. Nitin Prasad", "Dr. Aditi Kumar"
+                ],
+                "ENT": [
+                    "Dr. Harish Rao", "Dr. Swetha Prasad", "Dr. Rahul Kumar"
+                ],
+                "Laboratory": [
+                    "Dr. Madhav Rao", "Dr. Priya Prasad"
+                ],
+                "Pharmacy": [
+                    "Dr. Anil Rao", "Dr. Divya Prasad"
+                ]
+            },
+
+            "Fortis Hospital": {
+                "General Medicine": [
+                    "Dr. Naveen Gupta", "Dr. Meera Nair", "Dr. Rohit Verma"
+                ],
+                "Cardiology": [
+                    "Dr. Rajiv Gupta", "Dr. Shweta Nair", "Dr. Manish Verma"
+                ],
+                "Orthopedics": [
+                    "Dr. Akshay Gupta", "Dr. Radhika Nair", "Dr. Vivek Verma"
+                ],
+                "Pediatrics": [
+                    "Dr. Pooja Gupta", "Dr. Anil Nair", "Dr. Sneha Verma"
+                ],
+                "Dermatology": [
+                    "Dr. Ritu Gupta", "Dr. Kiran Nair", "Dr. Anup Verma"
+                ],
+                "ENT": [
+                    "Dr. Saurabh Gupta", "Dr. Divya Nair", "Dr. Ashok Verma"
+                ],
+                "Laboratory": [
+                    "Dr. Preeti Gupta", "Dr. Manoj Nair"
+                ],
+                "Pharmacy": [
+                    "Dr. Varun Gupta", "Dr. Swati Nair"
+                ]
+            }
+        };
+
+
+        // Demonstration schedules for displaying availability.
+        // Replace these examples with verified schedules when available.
+        function getSampleDoctorSchedule(doctorName) {
+            const schedules = [
+                {
+                    days: "Monday - Wednesday",
+                    timings: "9:00 AM - 1:00 PM"
+                },
+                {
+                    days: "Tuesday - Thursday",
+                    timings: "10:00 AM - 2:00 PM"
+                },
+                {
+                    days: "Monday - Friday",
+                    timings: "9:30 AM - 12:30 PM"
+                },
+                {
+                    days: "Wednesday - Saturday",
+                    timings: "2:00 PM - 6:00 PM"
+                },
+                {
+                    days: "Monday, Thursday and Saturday",
+                    timings: "10:00 AM - 1:00 PM"
+                }
+            ];
+
+            let total = 0;
+
+            for (let i = 0; i < doctorName.length; i++) {
+                total += doctorName.charCodeAt(i);
+            }
+
+            return schedules[total % schedules.length];
+        }
+
+
+        const hospitalSelect = document.getElementById("hospital_name");
+        const departmentSelect = document.getElementById("department");
+        const doctorSelect = document.getElementById("doctor_name");
+        const scheduleBox = document.getElementById("scheduleBox");
+
+        function loadDoctors() {
+            const hospital = hospitalSelect.value;
+            const department = departmentSelect.value;
+
+            doctorSelect.innerHTML =
+                '<option value="">Choose Doctor</option>';
+
+            scheduleBox.style.display = "none";
+
+            if (
+                hospital &&
+                department &&
+                hospitalDoctors[hospital] &&
+                hospitalDoctors[hospital][department]
+            ) {
+                const doctors = hospitalDoctors[hospital][department];
+
+                doctors.forEach(function (doctor) {
+                    const option = document.createElement("option");
+                    option.value = doctor;
+                    option.textContent = doctor;
+                    doctorSelect.appendChild(option);
+                });
+            }
+        }
+
+
+        function showDoctorSchedule() {
+            const doctorName = doctorSelect.value;
+
+            if (!doctorName) {
+                scheduleBox.style.display = "none";
+                return;
+            }
+
+            const schedule = getSampleDoctorSchedule(doctorName);
+
+            document.getElementById("doctorDisplay").textContent =
+                doctorName;
+
+            document.getElementById("doctorDays").textContent =
+                schedule.days;
+
+            document.getElementById("doctorTimings").textContent =
+                schedule.timings;
+
+            scheduleBox.style.display = "block";
+        }
+
+
+        hospitalSelect.addEventListener("change", loadDoctors);
+        departmentSelect.addEventListener("change", loadDoctors);
+        doctorSelect.addEventListener("change", showDoctorSchedule);
+    </script>
+
+</body>
+
+</html>

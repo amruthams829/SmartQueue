@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank | SmartQueue</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #dcecff);
+            min-height: 100vh;
+        }
+
+        .bank-container {
+            width: 90%;
+            max-width: 650px;
+            margin: 50px auto;
+        }
+
+        .bank-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .bank-title {
+            text-align: center;
+            color: #2864e8;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .bank-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #ccd7e5;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2864e8;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #2864e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .generate-btn:hover {
+            background: #174bc4;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2864e8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bank-container">
+
+        <div class="bank-card">
+
+            <h1 class="bank-title">
+                <i class="fa-solid fa-building-columns"></i>
+                Bank Queue
+            </h1>
+
+            <p class="bank-subtitle">
+                Manage customer service, cash counter and banking queues
+            </p>
+
+            <form action="{{ url_for('generate_bank_token') }}" method="POST">
+
+                <!-- Customer Name -->
+
+                <div class="form-group">
+
+                    <label for="customer_name">
+                        Customer Name
+                    </label>
+
+                    <input type="text" id="customer_name" name="customer_name" placeholder="Enter customer name"
+                        required>
+
+                </div>
+
+
+                <!-- Bank -->
+
+                <div class="form-group">
+
+                    <label for="bank_name">
+                        Select Bank
+                    </label>
+
+                    <select id="bank_name" name="bank_name" required>
+
+                        <option value="">
+                            -- Select Bank --
+                        </option>
+
+                        <option value="State Bank of India">
+                            State Bank of India
+                        </option>
+
+                        <option value="HDFC Bank">
+                            HDFC Bank
+                        </option>
+
+                        <option value="ICICI Bank">
+                            ICICI Bank
+                        </option>
+
+                        <option value="Axis Bank">
+                            Axis Bank
+                        </option>
+
+                        <option value="Canara Bank">
+                            Canara Bank
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Service -->
+
+                <div class="form-group">
+
+                    <label for="service">
+                        Select Banking Service
+                    </label>
+
+                    <select id="service" name="service" required>
+
+                        <option value="">
+                            -- Select Service --
+                        </option>
+
+                        <option value="Customer Service">
+                            Customer Service
+                        </option>
+
+                        <option value="Cash Counter">
+                            Cash Counter
+                        </option>
+
+                        <option value="Deposits and Withdrawals">
+                            Deposits & Withdrawals
+                        </option>
+
+                        <option value="Loan Services">
+                            Loan Services
+                        </option>
+
+                        <option value="ATM and Card Services">
+                            ATM & Card Services
+                        </option>
+
+                        <option value="Account Opening">
+                            Account Opening
+                        </option>
+
+                        <option value="Cheque Services">
+                            Cheque Services
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Officer -->
+
+                <div class="form-group">
+
+                    <label for="officer_name">
+                        Select Officer
+                    </label>
+
+                    <select id="officer_name" name="officer_name" required>
+
+                        <option value="">
+                            -- Select Bank and Service First --
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Generate -->
+
+                <button type="submit" class="generate-btn">
+
+                    <i class="fa-solid fa-ticket"></i>
+                    Generate Token
+
+                </button>
+
+            </form>
+
+
+            <a href="{{ url_for('home') }}" class="back-link">
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const bankOfficers = {
+
+            "State Bank of India": {
+
+                "Customer Service": [
+                    "Mr. Rajesh Kumar",
+                    "Ms. Priya Sharma",
+                    "Mr. Arun Singh"
+                ],
+
+                "Cash Counter": [
+                    "Mr. Suresh Rao",
+                    "Ms. Anitha Reddy",
+                    "Mr. Mahesh Kumar"
+                ],
+
+                "Deposits and Withdrawals": [
+                    "Mr. Ravi Shankar",
+                    "Ms. Kavitha Rao"
+                ],
+
+                "Loan Services": [
+                    "Mr. Vikram Shetty",
+                    "Ms. Deepa Nair"
+                ],
+
+                "ATM and Card Services": [
+                    "Mr. Kiran Kumar",
+                    "Ms. Sneha Rao"
+                ],
+
+                "Account Opening": [
+                    "Mr. Santhosh Kumar",
+                    "Ms. Divya Rao"
+                ],
+
+                "Cheque Services": [
+                    "Mr. Ramesh Bhat",
+                    "Ms. Pooja Kumar"
+                ]
+
+            },
+
+
+            "HDFC Bank": {
+
+                "Customer Service": [
+                    "Mr. Rahul Mehta",
+                    "Ms. Nisha Kapoor",
+                    "Mr. Amit Shah"
+                ],
+
+                "Cash Counter": [
+                    "Mr. Sameer Gupta",
+                    "Ms. Riya Mehta",
+                    "Mr. Karan Shah"
+                ],
+
+                "Deposits and Withdrawals": [
+                    "Mr. Mohan Verma",
+                    "Ms. Shreya Gupta"
+                ],
+
+                "Loan Services": [
+                    "Mr. Aditya Mehta",
+                    "Ms. Tanya Kapoor"
+                ],
+
+                "ATM and Card Services": [
+                    "Mr. Rohit Sharma",
+                    "Ms. Isha Mehta"
+                ],
+
+                "Account Opening": [
+                    "Mr. Akash Verma",
+                    "Ms. Priti Shah"
+                ],
+
+                "Cheque Services": [
+                    "Mr. Varun Mehta",
+                    "Ms. Ritu Kapoor"
+                ]
+
+            },
+
+
+            "ICICI Bank": {
+
+                "Customer Service": [
+                    "Mr. Karthik Rao",
+                    "Ms. Neha Prasad",
+                    "Mr. Sanjay Kumar"
+                ],
+
+                "Cash Counter": [
+                    "Mr. Srinivas Rao",
+                    "Ms. Deepa Prasad"
+                ],
+
+                "Deposits and Withdrawals": [
+                    "Mr. Naveen Kumar",
+                    "Ms. Pooja Rao"
+                ],
+
+                "Loan Services": [
+                    "Mr. Abhishek Kumar",
+                    "Ms. Megha Rao"
+                ],
+
+                "ATM and Card Services": [
+                    "Mr. Harish Kumar",
+                    "Ms. Swetha Rao"
+                ],
+
+                "Account Opening": [
+                    "Mr. Rahul Prasad",
+                    "Ms. Ananya Kumar"
+                ],
+
+                "Cheque Services": [
+                    "Mr. Madhav Rao",
+                    "Ms. Divya Prasad"
+                ]
+
+            },
+
+
+            "Axis Bank": {
+
+                "Customer Service": [
+                    "Mr. Naveen Gupta",
+                    "Ms. Meera Nair",
+                    "Mr. Rohit Verma"
+                ],
+
+                "Cash Counter": [
+                    "Mr. Rajiv Gupta",
+                    "Ms. Shweta Nair"
+                ],
+
+                "Deposits and Withdrawals": [
+                    "Mr. Manish Verma",
+                    "Ms. Pooja Gupta"
+                ],
+
+                "Loan Services": [
+                    "Mr. Akshay Gupta",
+                    "Ms. Radhika Nair"
+                ],
+
+                "ATM and Card Services": [
+                    "Mr. Vivek Verma",
+                    "Ms. Sneha Gupta"
+                ],
+
+                "Account Opening": [
+                    "Mr. Saurabh Gupta",
+                    "Ms. Divya Nair"
+                ],
+
+                "Cheque Services": [
+                    "Mr. Ashok Verma",
+                    "Ms. Priyanka Gupta"
+                ]
+
+            },
+
+
+            "Canara Bank": {
+
+                "Customer Service": [
+                    "Mr. Ganesh Rao",
+                    "Ms. Swathi Shetty",
+                    "Mr. Vinay Kumar"
+                ],
+
+                "Cash Counter": [
+                    "Mr. Prakash Gowda",
+                    "Ms. Nandini Rao"
+                ],
+
+                "Deposits and Withdrawals": [
+                    "Mr. Sunil Kumar",
+                    "Ms. Kavitha Rao"
+                ],
+
+                "Loan Services": [
+                    "Mr. Ramesh Bhat",
+                    "Ms. Asha Shetty"
+                ],
+
+                "ATM and Card Services": [
+                    "Mr. Santhosh Rao",
+                    "Ms. Rekha Shetty"
+                ],
+
+                "Account Opening": [
+                    "Mr. Naveen Rao",
+                    "Ms. Kavitha Kumar"
+                ],
+
+                "Cheque Services": [
+                    "Mr. Vinay Rao",
+                    "Ms. Ranjitha Shetty"
+                ]
+
+            }
+
+        };
+
+
+        const bankSelect =
+            document.getElementById("bank_name");
+
+        const serviceSelect =
+            document.getElementById("service");
+
+        const officerSelect =
+            document.getElementById("officer_name");
+
+
+        bankSelect.addEventListener("change", function () {
+
+            officerSelect.innerHTML =
+                '<option value="">-- Select Service First --</option>';
+
+        });
+
+
+        serviceSelect.addEventListener("change", function () {
+
+            const bank = bankSelect.value;
+            const service = serviceSelect.value;
+
+            officerSelect.innerHTML =
+                '<option value="">-- Select Officer --</option>';
+
+            if (bank === "" || service === "") {
+
+                officerSelect.innerHTML =
+                    '<option value="">-- Select Bank and Service First --</option>';
+
+                return;
+
+            }
+
+            if (
+                bankOfficers[bank] &&
+                bankOfficers[bank][service]
+            ) {
+
+                const officers =
+                    bankOfficers[bank][service];
+
+                officers.forEach(function (officer) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = officer;
+                    option.textContent = officer;
+
+                    officerSelect.appendChild(option);
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

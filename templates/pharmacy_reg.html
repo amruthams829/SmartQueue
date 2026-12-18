@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Token Registered</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 4px 18px #0002;
+        }
+
+        h2 {
+            color: #16794b;
+            text-align: center;
+        }
+
+        .token {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #1769aa;
+            margin: 20px;
+        }
+
+        p {
+            padding: 9px;
+            border-bottom: 1px solid #eee;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            background: #1769aa;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Token Registered Successfully!</h2>
+
+        <div class="token">{{ token }}</div>
+
+        <p><b>Customer:</b> {{ customer_name }}</p>
+        <p><b>Pharmacy:</b> {{ pharmacy_name }}</p>
+        <p><b>Service:</b> {{ service_type }}</p>
+        <p><b>Number of Items:</b> {{ items_count }}</p>
+        <p><b>Queue Status:</b> {{ queue_level }}</p>
+        <p><b>Estimated Waiting Time:</b> {{ waiting_time }} minutes</p>
+        <p><b>Counter:</b> {{ counter_number }}</p>
+        <p><b>Order Status:</b> {{ order_status }}</p>
+
+        <a href="{{ url_for('pharmacy') }}">Back to Pharmacy</a>
+    </div>
+</body>
+
+</html>

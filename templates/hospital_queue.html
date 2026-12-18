@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Queue Prediction | SmartQueue</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #dcecff);
+            min-height: 100vh;
+            color: #222;
+        }
+
+        .page-container {
+            width: 92%;
+            max-width: 750px;
+            margin: 45px auto;
+        }
+
+        .queue-card {
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        .top-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #e8f1ff;
+            color: #2864e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #173e8f;
+            margin: 0 0 8px;
+            font-size: 31px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687589;
+            margin-bottom: 25px;
+        }
+
+        .token-label {
+            text-align: center;
+            color: #687589;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .token {
+            text-align: center;
+            font-size: 54px;
+            font-weight: bold;
+            color: #2864e8;
+            margin: 3px 0 28px;
+        }
+
+        .details {
+            margin-top: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 0;
+            border-bottom: 1px solid #e7edf6;
+        }
+
+        .detail-row strong {
+            color: #333;
+        }
+
+        .detail-row span {
+            color: #5d6878;
+            text-align: right;
+        }
+
+        .prediction-box {
+            margin-top: 28px;
+            padding: 22px;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .queue-low {
+            background: #e8f8ee;
+            color: #176b35;
+        }
+
+        .queue-medium {
+            background: #fff7df;
+            color: #896400;
+        }
+
+        .queue-high {
+            background: #ffeaea;
+            color: #a02020;
+        }
+
+        .queue-status {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .prediction-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .prediction-row {
+            margin: 4px 0;
+        }
+
+        .register-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: #2864e8;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #174bc4;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2864e8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #174bc4;
+        }
+
+        @media (max-width: 600px) {
+
+            .page-container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .queue-card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-row span {
+                text-align: left;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="queue-card">
+
+            <div class="top-icon">
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+
+            <h1>
+                Hospital Queue Prediction
+            </h1>
+
+            <p class="subtitle">
+                SmartQueue has analysed the current hospital queue.
+            </p>
+
+
+            <!-- TOKEN -->
+
+            <div class="token-label">
+                Your Token
+            </div>
+
+            <div class="token">
+                {{ token }}
+            </div>
+
+
+            <!-- DETAILS -->
+
+            <div class="details">
+
+                <div class="detail-row">
+
+                    <strong>
+                        Patient Name
+                    </strong>
+
+                    <span>
+                        {{ patient_name }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <strong>
+                        Hospital
+                    </strong>
+
+                    <span>
+                        {{ hospital_name }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <strong>
+                        Sector
+                    </strong>
+
+                    <span>
+                        {{ department }}
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <strong>
+                        Doctor
+                    </strong>
+
+                    <span>
+                        {{ doctor_name }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION -->
+
+            <div class="prediction-box {{ queue_class }}">
+
+                <div class="queue-status">
+                    {{ queue_level }} Queue
+                </div>
+
+                <div class="prediction-title">
+                    <i class="fa-solid fa-chart-line"></i>
+                    SmartQueue Prediction
+                </div>
+
+                <div class="prediction-row">
+                    <strong>{{ people_ahead }}</strong>
+                    patients are currently ahead of you.
+                </div>
+
+                <div class="prediction-row">
+                    Average service time:
+                    <strong>
+                        {{ average_service_time }} minutes
+                    </strong>
+                </div>
+
+                <div class="prediction-row">
+                    Estimated waiting time:
+                    <strong>
+                        {{ waiting_time }} minutes
+                    </strong>
+                </div>
+
+                <div class="prediction-row">
+                    Queue is expected to remain
+                    <strong>{{ queue_level }}</strong>
+                    for approximately
+                    <strong>{{ queue_duration }} minutes</strong>.
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <form action="{{ url_for('register_hospital_token') }}" method="POST">
+
+                <input type="hidden" name="token" value="{{ token }}">
+
+                <input type="hidden" name="patient_name" value="{{ patient_name }}">
+
+                <input type="hidden" name="hospital_name" value="{{ hospital_name }}">
+
+                <input type="hidden" name="department" value="{{ department }}">
+
+                <input type="hidden" name="doctor_name" value="{{ doctor_name }}">
+
+                <input type="hidden" name="queue_level" value="{{ queue_level }}">
+
+                <input type="hidden" name="waiting_time" value="{{ waiting_time }}">
+
+                <input type="hidden" name="people_ahead" value="{{ people_ahead }}">
+
+                <input type="hidden" name="queue_duration" value="{{ queue_duration }}">
+
+                <button type="submit" class="register-btn">
+
+                    <i class="fa-solid fa-check"></i>
+                    Register Token
+
+                </button>
+
+            </form>
+
+
+            <!-- BACK -->
+
+            <a href="{{ url_for('hospital') }}" class="back-btn">
+
+                ← Try Another Hospital
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

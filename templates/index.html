@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartQueue Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f9ff;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            padding: 18px 7%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #2864e8;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2864e8;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 580px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #eaf3ff 0%, #dcecff 50%, #f7fbff 100%);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: white;
+            color: #2864e8;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(40, 100, 232, 0.08);
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            color: #173e8f;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2864e8;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #596579;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2864e8;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #174bc4;
+            transform: translateY(-2px);
+        }
+
+        .hero-illustration {
+            width: 370px;
+            height: 370px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(40, 100, 232, 0.12);
+            flex-shrink: 0;
+        }
+
+        .hero-illustration i {
+            font-size: 145px;
+            color: #2864e8;
+        }
+
+        /* SECTORS */
+        .sectors-section {
+            padding: 80px 7%;
+            background: white;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            color: #173e8f;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #697586;
+            font-size: 16px;
+        }
+
+        .sector-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .sector-card {
+            background: #f8fbff;
+            border: 1px solid #e2ebf8;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(40, 100, 232, 0.10);
+        }
+
+        .sector-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: #e8f1ff;
+            color: #2864e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .sector-card h3 {
+            color: #173e8f;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .sector-card p {
+            color: #687589;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .select-btn {
+            display: inline-block;
+            margin-top: 18px;
+            color: #2864e8;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .select-btn:hover {
+            color: #174bc4;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #eef3fa;
+            color: #7b8798;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* FEATURES */
+        .features-section {
+            padding: 80px 7%;
+            background: #f5f9ff;
+        }
+
+        .features-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 7px 22px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card i {
+            font-size: 30px;
+            color: #2864e8;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            color: #173e8f;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #697586;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ABOUT */
+        .about-section {
+            padding: 80px 7%;
+            background: white;
+        }
+
+        .about-box {
+            max-width: 950px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-box h2 {
+            color: #173e8f;
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .about-box p {
+            color: #657286;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #173e8f;
+            color: white;
+            padding: 25px 7%;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 950px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .sector-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-illustration {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-illustration i {
+                font-size: 100px;
+            }
+
+            .sector-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <i class="fa-solid fa-clock"></i>
+            SmartQueue
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#sectors">Sectors</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <i class="fa-solid fa-chart-line"></i>
+                Smart Queue Prediction
+            </div>
+
+            <h1>
+                Predict Your Wait.
+                <br>
+                <span>Manage Your Time.</span>
+            </h1>
+
+            <p>
+                SmartQueue Prediction helps users generate
+                digital tokens, view current queue conditions
+                and estimate waiting time for hospitals,
+                banks and other service sectors.
+            </p>
+
+            <a href="#sectors" class="hero-btn">
+                Explore Services
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-illustration">
+            <i class="fa-solid fa-ticket"></i>
+        </div>
+
+    </section>
+
+    <!-- SECTORS -->
+    <section class="sectors-section" id="sectors">
+
+        <div class="section-heading">
+            <h2>Choose Your Sector</h2>
+            <p>Select a service and manage your queue smartly.</p>
+        </div>
+
+        <div class="sector-grid">
+
+            <!-- HOSPITAL -->
+            <div class="sector-card">
+
+                <div class="sector-icon">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+
+                <h3>Hospital</h3>
+
+                <p>
+                    Select hospital, sector and doctor,
+                    generate a token and predict your
+                    waiting time.
+                </p>
+
+                <a href="{{ url_for('hospital') }}" class="select-btn">
+                    Select →
+                </a>
+
+            </div>
+
+            <!-- BANK -->
+            <div class="sector-card">
+
+                <div class="sector-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <h3>Bank</h3>
+
+                <p>
+                    Select bank, banking service and officer,
+                    generate a token and predict your queue.
+                </p>
+
+                <a href="{{ url_for('bank') }}" class="select-btn">
+                    Select →
+                </a>
+
+            </div>
+
+            <!-- GOVERNMENT OFFICE -->
+            <div class="sector-card">
+
+                <div class="sector-icon">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+
+                <h3>Government Office</h3>
+
+                <p>
+                    Access public services such as Aadhaar,
+                    PAN cards, certificates, land records,
+                    pensions and RTO services. Generate a
+                    token and check your estimated waiting time.
+                </p>
+
+                <a href="{{ url_for('government') }}" class="select-btn">
+                    Select →
+
+                </a>
+
+            </div>
+
+            <!-- RESTAURANT -->
+            <div class="sector-card">
+
+                <div class="sector-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+
+                <h3>Restaurant</h3>
+
+                <p>
+                    Manage table waiting lists and
+                    restaurant customer queues.
+                </p>
+
+                <a href="{{ url_for('restaurant') }}" class="select-btn">
+                    Select →
+                </a>
+
+            </div>
+
+            <!-- PHARMACY -->
+            <div class="sector-card">
+
+                <div class="sector-icon">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+
+                <h3>Pharmacy</h3>
+
+                <p>
+                    Organize medicine collection,
+                    billing and customer queues.
+                </p>
+
+                <a href="{{ url_for('pharmacy') }}" class="select-btn">
+                    Select →
+                </a>
+
+
+
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <h2>SmartQueue Features</h2>
+            <p>Simple tools for intelligent queue management.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>Digital Token</h3>
+                <p>
+                    Generate a digital token
+                    before joining the queue.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Queue Prediction</h3>
+                <p>
+                    Estimate waiting time using
+                    current queue information
+                    stored in the database.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Database Management</h3>
+                <p>
+                    Store patients and customers
+                    with structured MariaDB records.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-table-columns"></i>
+                <h3>Admin Dashboard</h3>
+                <p>
+                    View queue status, records,
+                    statistics and served entries.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <div class="about-box">
+
+            <h2>About SmartQueue Prediction</h2>
+
+            <p>
+                SmartQueue Prediction is a queue management
+                system that uses stored queue information
+                to estimate waiting time. Users can select
+                hospitals, banks or government offices,
+                choose the required department or service,
+                generate digital tokens and register their
+                place in the queue. The system stores records
+                in MariaDB and provides an administrator
+                with a centralized view of queue information.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SmartQueue Prediction |
+            Smart Queue Management System
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

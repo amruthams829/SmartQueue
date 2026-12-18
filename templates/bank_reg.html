@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | SmartQueue</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #dcecff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            width: 90%;
+            max-width: 650px;
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            border-radius: 50%;
+            background: #2864e8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        h1 {
+            color: #2864e8;
+            margin-bottom: 10px;
+        }
+
+        .token {
+            font-size: 46px;
+            font-weight: bold;
+            color: #2864e8;
+            margin: 20px 0;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .home-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #2864e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .home-btn:hover {
+            background: #174bc4;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Registration Successful!</h1>
+
+        <p>
+            Your bank queue token has been registered successfully.
+        </p>
+
+        <div class="token">
+            {{ token }}
+        </div>
+
+        <div class="details">
+
+            <div class="row">
+                <strong>Customer</strong>
+                <span>{{ customer_name }}</span>
+            </div>
+
+            <div class="row">
+                <strong>Bank</strong>
+                <span>{{ bank_name }}</span>
+            </div>
+
+            <div class="row">
+                <strong>Service</strong>
+                <span>{{ service }}</span>
+            </div>
+
+            <div class="row">
+                <strong>Officer</strong>
+                <span>{{ officer_name }}</span>
+            </div>
+
+            <div class="row">
+                <strong>Queue Level</strong>
+                <span>{{ queue_level }}</span>
+            </div>
+
+            <div class="row">
+                <strong>Estimated Waiting Time</strong>
+                <span>{{ waiting_time }} minutes</span>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('home') }}" class="home-btn">
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

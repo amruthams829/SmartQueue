@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartQueue - Pharmacy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #176b87;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #176b87;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button,
+        .map-btn {
+            display: inline-block;
+            background: #176b87;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 18px;
+            font-size: 15px;
+        }
+
+        button:hover,
+        .map-btn:hover {
+            background: #10536b;
+        }
+
+        .location-text {
+            margin-top: 12px;
+            color: #555;
+        }
+
+        .result {
+            background: #e8f5f9;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result p {
+            margin: 10px 0;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white; margin:0;">SmartQueue Pharmacy</h2>
+        <a href="/" class="back">Home</a>
+    </header>
+
+    <div class="container">
+
+        <!-- PHARMACY TOKEN FORM -->
+        <div class="card">
+            <h2>Generate Pharmacy Token</h2>
+
+            <form action="/register_pharmacy_token" method="POST">
+
+                <label>Customer Name</label>
+                <input type="text" name="customer_name" placeholder="Enter your name" required>
+
+                <label>Select Pharmacy</label>
+                <select name="pharmacy_name" required>
+                    <option value="">Select Pharmacy</option>
+                    <option value="City Pharmacy">City Pharmacy</option>
+                    <option value="Health Plus Pharmacy">Health Plus Pharmacy</option>
+                    <option value="Apollo Pharmacy">Apollo Pharmacy</option>
+                    <option value="MedPlus Pharmacy">MedPlus Pharmacy</option>
+                    <option value="Jan Aushadhi Pharmacy">Jan Aushadhi Pharmacy</option>
+                </select>
+
+                <label>Select Service</label>
+                <select name="service_type" required>
+                    <option value="">Select Service</option>
+                    <option value="Medicine Purchase">Medicine Purchase</option>
+                    <option value="Prescription Refill">Prescription Refill</option>
+                    <option value="Order Collection">Order Collection</option>
+                </select>
+
+                <label>Prescription Number (Optional)</label>
+                <input type="text" name="prescription_number" placeholder="Enter prescription number">
+
+                <label>Number of Medicine Items</label>
+                <input type="number" name="items_count" min="1" value="1" required>
+
+                <button type="submit">Generate Token</button>
+            </form>
+        </div>
+
+        <!-- NEARBY PHARMACIES -->
+        <div class="card">
+            <h2>Find Nearby Pharmacies</h2>
+
+            <p>Find pharmacies near your current location.</p>
+
+            <button type="button" onclick="findPharmacies()">
+                Find Nearby Pharmacies
+            </button>
+
+            <p class="location-text" id="locationStatus">
+                Click the button to find nearby pharmacies.
+            </p>
+
+            <a id="mapLink" class="map-btn" href="#" target="_blank" style="display:none;">
+                View Pharmacies on Google Maps
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        function findPharmacies() {
+
+            const status = document.getElementById("locationStatus");
+            const mapLink = document.getElementById("mapLink");
+
+            if (!navigator.geolocation) {
+                status.innerText = "Location is not supported by your browser.";
+                return;
+            }
+
+            status.innerText = "Getting your location...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    status.innerText =
+                        "Your location: " + latitude.toFixed(4) +
+                        ", " + longitude.toFixed(4);
+
+                    mapLink.href =
+                        "https://www.google.com/maps/search/pharmacies/@" +
+                        latitude + "," + longitude + ",15z";
+
+                    mapLink.style.display = "inline-block";
+                },
+
+                function () {
+                    status.innerText =
+                        "Location permission denied. Please allow location access.";
+                }
+            );
+        }
+    </script>
+
+</body>
+
+</html>

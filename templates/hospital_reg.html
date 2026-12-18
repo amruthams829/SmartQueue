@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | SmartQueue</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: #f5f8ff;
+
+            color: #1d2b4f;
+        }
+
+        .navbar {
+            height: 70px;
+
+            padding: 0 8%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: white;
+
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: #2864e8;
+
+            font-size: 23px;
+
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #33415c;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .main {
+            min-height: calc(100vh - 70px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+        .success-card {
+            width: 100%;
+
+            max-width: 700px;
+
+            padding: 45px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #def7e6;
+
+            color: #1c9848;
+
+            font-size: 45px;
+        }
+
+        h1 {
+            color: #172b55;
+
+            margin-bottom: 10px;
+
+            font-size: 32px;
+        }
+
+        .message {
+            color: #68748a;
+
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+        .token-box {
+            background: #f8faff;
+
+            border: 1px solid #dce6fa;
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .token-label {
+            color: #68748a;
+
+            font-size: 14px;
+        }
+
+        .token {
+            color: #2864e8;
+
+            font-size: 48px;
+
+            font-weight: bold;
+
+            margin-top: 5px;
+        }
+
+        .details {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            padding: 17px;
+
+            background: #f8faff;
+
+            border: 1px solid #e5ebf7;
+
+            border-radius: 10px;
+
+            text-align: left;
+        }
+
+        .label {
+            color: #7a8498;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+        }
+
+        .value {
+            color: #20355e;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+        .waiting {
+            padding: 18px;
+
+            background: #fff4d3;
+
+            border-radius: 10px;
+
+            color: #805f00;
+
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            min-width: 220px;
+            padding: 15px 30px;
+
+            background: linear-gradient(135deg, #2864e8, #174bc4);
+            color: #ffffff;
+
+            text-decoration: none;
+            text-align: center;
+            border: none;
+            border-radius: 10px;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 100, 232, 0.22);
+        }
+
+        .home-btn:hover {
+            background: linear-gradient(135deg, #174bc4, #103a9c);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 100, 232, 0.3);
+        }
+
+        @media(max-width:600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .success-card {
+                padding: 30px 20px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            SmartQueue
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('home') }}#sectors">
+                Sectors
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <main class="main">
+
+        <div class="success-card">
+
+
+            <div class="success-icon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h1>
+                Registration Successful!
+            </h1>
+
+
+            <p class="message">
+
+                Your queue token has been successfully
+                registered.
+
+                Please keep your token number for
+                reference.
+
+            </p>
+
+
+
+            <div class="token-box">
+
+                <div class="token-label">
+                    Your Token Number
+                </div>
+
+                <div class="token">
+                    {{ token }}
+                </div>
+
+            </div>
+
+
+
+            <div class="details">
+
+
+                <div class="detail">
+
+                    <div class="label">
+                        Patient Name
+                    </div>
+
+                    <div class="value">
+                        {{ patient_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <div class="label">
+                        Hospital
+                    </div>
+
+                    <div class="value">
+                        {{ hospital_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <div class="label">
+                        Sector
+                    </div>
+
+                    <div class="value">
+                        {{ department }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <div class="label">
+                        Doctor
+                    </div>
+
+                    <div class="value">
+                        {{ doctor_name }}
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="waiting">
+
+                Queue Level:
+
+                <strong>
+                    {{ queue_level }}
+                </strong>
+
+                <br>
+
+                Estimated Waiting Time:
+
+                <strong>
+                    {{ waiting_time }} minutes
+                </strong>
+
+            </div>
+
+
+
+            <a href="{{ url_for('home') }}" class="home-btn">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Home
+
+            </a>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

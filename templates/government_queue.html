@@ -1,0 +1,538 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Queue | SmartQueue</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #f8fbff);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 18px 7%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            color: #2864e8;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        .back-link {
+            color: #2864e8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dceaff;
+            color: #2864e8;
+            border-radius: 20px;
+            font-size: 32px;
+        }
+
+        .heading h1 {
+            color: #173e8f;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #697586;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(40, 100, 232, 0.10);
+        }
+
+        .token-box {
+            background: #eff6ff;
+            border: 2px dashed #2864e8;
+            border-radius: 16px;
+            text-align: center;
+            padding: 25px 15px;
+            margin-bottom: 25px;
+        }
+
+        .token-label {
+            color: #52647d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .token-number {
+            color: #2864e8;
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .details-title {
+            color: #173e8f;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            border: 1px solid #e5eaf2;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        .detail.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #243b64;
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .prediction {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f0f6ff;
+            border: 1px solid #dceaff;
+            border-radius: 14px;
+        }
+
+        .prediction h2 {
+            color: #173e8f;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .prediction-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #dce6f5;
+            color: #52647d;
+            font-size: 14px;
+        }
+
+        .prediction-row:last-child {
+            border-bottom: none;
+        }
+
+        .prediction-row strong {
+            color: #173e8f;
+            text-align: right;
+        }
+
+        .queue-low {
+            color: #15803d !important;
+        }
+
+        .queue-medium {
+            color: #b45309 !important;
+        }
+
+        .queue-high {
+            color: #dc2626 !important;
+        }
+
+        .prediction-note {
+            color: #697586;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 14px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 12px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2864e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #174bc4;
+        }
+
+        .btn-secondary {
+            background: #eef2f7;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* Confirm Registration button */
+        .confirm-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 22px;
+            min-height: 48px;
+            background: linear-gradient(135deg, #2864e8, #174bc4);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 100, 232, 0.22);
+        }
+
+        .confirm-btn:hover {
+            background: linear-gradient(135deg, #174bc4, #103a9c);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 100, 232, 0.30);
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .container {
+                margin: 28px auto;
+            }
+
+            .card {
+                padding: 22px 17px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail.full {
+                grid-column: auto;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .token-number {
+                font-size: 40px;
+            }
+        }
+
+        @media print {
+
+            .navbar,
+            .actions,
+            .footer {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">
+            <i class="fa-solid fa-clock"></i>SmartQueue
+        </a>
+
+        <a href="{{ url_for('government') }}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <div class="heading-icon">
+                <i class="fa-solid fa-landmark"></i>
+            </div>
+
+            <h1>Your Government Queue</h1>
+
+            <p>
+                Your digital token has been generated.
+                Check your queue details and predicted waiting time below.
+            </p>
+        </div>
+
+        <div class="card">
+
+            <div class="token-box">
+                <div class="token-label">YOUR TOKEN NUMBER</div>
+
+                <div class="token-number">
+                    {{ token | default('Pending') }}
+                </div>
+
+                <div class="status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    {{ status | default('Waiting for Registration') }}
+                </div>
+            </div>
+
+            <h2 class="details-title">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Your Details
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail full">
+                    <div class="detail-label">Citizen Name</div>
+                    <div class="detail-value">
+                        {{ citizen_name | default('Not provided') }}
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="detail-label">Government Office</div>
+                    <div class="detail-value">
+                        {{ office_name | default('Not provided') }}
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="detail-label">Government Service</div>
+                    <div class="detail-value">
+                        {{ service | default('Not provided') }}
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="detail-label">Department</div>
+                    <div class="detail-value">
+                        {{ department | default('Not provided') }}
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="detail-label">Counter</div>
+                    <div class="detail-value">
+                        {{ counter_name | default('Not provided') }}
+                    </div>
+                </div>
+
+                <div class="detail full">
+                    <div class="detail-label">Officer</div>
+                    <div class="detail-value">
+                        {{ officer_name | default('Not provided') }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="prediction">
+                <h2>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Waiting Time Prediction
+                </h2>
+
+                <div class="prediction-row">
+                    <span>
+                        <i class="fa-solid fa-users"></i>
+                        People Ahead
+                    </span>
+
+                    <strong>
+                        {{ people_ahead | default(0) }}
+                    </strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        Estimated Waiting Time
+                    </span>
+
+                    <strong>
+                        {% if waiting_time is defined and waiting_time is not none %}
+                        {{ waiting_time }} minutes
+                        {% else %}
+                        Pending
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Queue Level
+                    </span>
+
+                    <strong
+                        class="{% if queue_level == 'Low' %}queue-low{% elif queue_level == 'Medium' %}queue-medium{% elif queue_level == 'High' %}queue-high{% endif %}">
+                        {{ queue_level | default('Pending') }}
+                    </strong>
+                </div>
+
+                <p class="prediction-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Waiting time is an estimate and may change depending
+                    on service demand and actual processing time.
+                </p>
+            </div>
+
+            <div class="actions">
+
+                <form action="{{ url_for('register_government_token') }}" method="POST">
+
+                    <input type="hidden" name="token" value="{{ token }}">
+                    <input type="hidden" name="citizen_name" value="{{ citizen_name }}">
+                    <input type="hidden" name="office_name" value="{{ office_name }}">
+                    <input type="hidden" name="service" value="{{ service }}">
+                    <input type="hidden" name="department" value="{{ department }}">
+                    <input type="hidden" name="counter_name" value="{{ counter_name }}">
+                    <input type="hidden" name="officer_name" value="{{ officer_name }}">
+
+                    <button type="submit" class="confirm-btn">
+                        <i class="fa-solid fa-check"></i>
+                        Confirm Registration
+                    </button>
+
+                    <i class="fa-solid fa-check"></i>
+                    Register Token
+                    </button>
+                </form>
+
+                <a href="{{ url_for('government') }}" class="btn btn-secondary">
+
+                    <i class="fa-solid fa-plus"></i>
+                    New Token
+                </a>
+
+                <button type="button" class="btn btn-secondary" onclick="window.print()">
+
+                    <i class="fa-solid fa-print"></i>
+                    Print Token
+                </button>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 SmartQueue Prediction | Government Service Queue
+    </footer>
+
+</body>
+
+</html>
+```

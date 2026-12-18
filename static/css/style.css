@@ -1,0 +1,479 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f9fc;
+    color: #1e293b;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 75px;
+    background: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 8%;
+
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+
+    position: relative;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    color: #4f46e5;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.logo i {
+    font-size: 21px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #475569;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #4f46e5;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 400px;
+
+    background:
+        linear-gradient(120deg,
+            #eef2ff,
+            #f8fafc,
+            #ecfeff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 10%;
+
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+
+    background: #e0e7ff;
+    color: #4338ca;
+
+    padding: 9px 17px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+.tag i {
+    margin-right: 6px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    line-height: 1.15;
+
+    color: #0f172a;
+
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #4f46e5;
+}
+
+.hero-content p {
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    color: #64748b;
+
+    margin: 0 auto 25px;
+
+    max-width: 680px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    background: #4f46e5;
+
+    color: white;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+
+    background: #4338ca;
+
+    box-shadow:
+        0 10px 25px rgba(79, 70, 229, 0.25);
+}
+
+
+/* =========================
+   SECTOR SECTION
+========================= */
+
+.sector-section {
+    padding: 40px 8% 80px;
+
+    background: #f7f9fc;
+}
+
+.section-heading {
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+
+    margin-bottom: 8px;
+
+    color: #0f172a;
+}
+
+.section-heading span {
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   SECTOR CARDS
+========================= */
+
+.sector-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,
+            minmax(250px, 1fr));
+
+    gap: 25px;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+.sector-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 16px;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    border: 1px solid #e2e8f0;
+
+    transition: 0.3s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.sector-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #c7d2fe;
+
+    box-shadow:
+        0 18px 35px rgba(15, 23, 42, 0.10);
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 23px;
+
+    margin-bottom: 20px;
+}
+
+.sector-card h3 {
+    font-size: 19px;
+
+    margin-bottom: 10px;
+}
+
+.sector-card p {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #64748b;
+
+    min-height: 70px;
+}
+
+.select-text {
+    margin-top: 18px;
+
+    color: #4f46e5;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.select-text i {
+    margin-left: 5px;
+
+    transition: 0.3s;
+}
+
+.sector-card:hover .select-text i {
+    margin-left: 10px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    margin: 20px 8% 70px;
+
+    padding: 55px;
+
+    background: #111827;
+
+    color: white;
+
+    border-radius: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+.about>div:first-child {
+    max-width: 500px;
+}
+
+.about h2 {
+    font-size: 32px;
+
+    margin-bottom: 15px;
+}
+
+.about p {
+    color: #cbd5e1;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+    display: flex;
+
+    gap: 40px;
+
+    text-align: center;
+
+    align-items: center;
+}
+
+.features i {
+    font-size: 25px;
+
+    color: #818cf8;
+
+    margin-bottom: 10px;
+}
+
+.features h3 {
+    font-size: 14px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: white;
+
+    text-align: center;
+
+    padding: 35px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.footer-logo {
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: #4f46e5;
+
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 15px;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 380px;
+
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .sector-section {
+        padding: 35px 6% 60px;
+    }
+
+    .about {
+        flex-direction: column;
+
+        margin: 20px 6% 50px;
+
+        padding: 40px 30px;
+    }
+
+    .features {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+}
